@@ -1,0 +1,17 @@
+# Données ESA-ADB (trop lourdes pour GitHub)
+data/*
+!data/.gitkeep
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Résultats d'entraînement
+checkpoints/
+runs/
+*.pt
+*.ckpt
