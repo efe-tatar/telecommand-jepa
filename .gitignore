@@ -1,17 +1,35 @@
-# Données ESA-ADB (trop lourdes pour GitHub)
-data/*
-!data/.gitkeep
+# Local config (machine-specific paths, secrets)
+.env
+
+# ESA-ADB data: lives outside the repo (see .env / paths.py); data/ holds code only.
+# Never commit dataset archives.
 *.zip
+
+# Generated artifacts
+outputs/
+checkpoints/
+runs/
+*.ckpt
+*.pt
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
 venv/
 .ipynb_checkpoints/
 
-# Résultats d'entraînement
-checkpoints/
-runs/
-*.pt
-*.ckpt
+# Experiment trackers
+wandb/
+mlruns/
+lightning_logs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private research documents (proposal, drafts)
+*.pdf
