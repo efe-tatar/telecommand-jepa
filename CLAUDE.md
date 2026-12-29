@@ -23,3 +23,17 @@ JEPA-based anomaly detection on ESA-ADB Mission1 telemetry (Master's research pr
 - `data/` contains code (loaders, exploration), not data.
 - Generated files go to `WORK_ROOT` (default `outputs/`, git-ignored).
 - Current working subset: channels 41-46 (the ESA-ADB Mission1 evaluation subset).
+- Split dates live in `data/splits.py`. Never choose thresholds, windows or normalisation on test data.
+
+## Modelling rules
+
+- Strictly causal: to predict a token, use only signals and telecommands from BEFORE that
+  token starts. Never use commands sent inside the predicted token or later: a command sent
+  after an event starts (e.g. an operator reacting) would leak the answer.
+- Applies to all four models (forecaster, forecaster + TC, JEPA, JEPA + TC). JEPA may use
+  masked/bidirectional prediction as a training task, but anomaly scores must come from
+  forward (causal) prediction only.
+- Check: shifting every telecommand one token later at test time should not change anomaly
+  scores much; if it does, the model is using commands it should not see.
+- Telecommands carry identity and timing only, no arguments: planned and reaction commands
+  cannot be told apart, which is a stated limitation.

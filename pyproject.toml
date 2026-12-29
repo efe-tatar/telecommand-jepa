@@ -13,13 +13,15 @@ dependencies = [
     "matplotlib>=3.9",
     "python-dotenv>=1.0",
     "torch>=2.4",
+    "dash>=4.5.2",
+    "plotly-resampler>=0.11.1",
 ]
 
 [project.optional-dependencies]
-dev = ["jupyterlab", "ipykernel"]
+dev = ["jupyterlab", "ipykernel", "pytest"]
 
 [tool.setuptools]
 py-modules = ["paths"]
 
 [tool.setuptools.packages.find]
-include = ["data*", "models*", "detect*", "evaluation*"]
+include = ["data*", "models*", "detect*", "evaluation*", "baselines*", "viewer*"]
