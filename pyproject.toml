@@ -24,4 +24,4 @@ dev = ["jupyterlab", "ipykernel", "pytest"]
 py-modules = ["paths"]
 
 [tool.setuptools.packages.find]
-include = ["data*", "models*", "detect*", "evaluation*", "viewer*"]
+include = ["data*", "models*", "detect*", "evaluation*", "baselines*", "viewer*"]
